@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { GlassPanel } from '../GlassPanel'
 import { ProjectCard } from '../ProjectCard'
 import { ProjectDetail } from '../ProjectDetail'
+import { FrontierSection } from './FrontierSection'
+import { PersonalUniverseSection } from './PersonalUniverseSection'
+import { SectionHeading } from './SectionHeading'
+import { ContactSection } from './ContactSection'
 import {
   destinations,
-  frontierGoals,
   projects,
   skillGroups,
   type Project,
@@ -12,25 +15,6 @@ import {
 
 type PortfolioSectionsProps = {
   goTo: (id: string) => void
-}
-
-function SectionHeading({
-  index,
-  label,
-  title,
-}: {
-  index: string
-  label: string
-  title: string
-}) {
-  return (
-    <header className="section-heading">
-      <span>
-        {index} / {label}
-      </span>
-      <h2>{title}</h2>
-    </header>
-  )
 }
 
 function Hero({ goTo }: { goTo: (id: string) => void }) {
@@ -175,111 +159,6 @@ function Skills() {
   )
 }
 
-function Frontier() {
-  return (
-    <section id="frontier" className="section frontier-section">
-      <div className="section-shell">
-        <SectionHeading
-          index="05"
-          label="The Next Frontier"
-          title="THE JOURNEY CONTINUES."
-        />
-        <div className="frontier-layout">
-          <div className="frontier-copy">
-            <p className="large-copy">
-              Learning in public, contributing with care and exploring the
-              open-source universe one meaningful pull request at a time.
-            </p>
-            <p>
-              These are goals and areas of exploration — not achievements or
-              accepted positions.
-            </p>
-          </div>
-          <div className="navigation-chart" aria-label="Open-source goals">
-            <span className="chart-line chart-line-a" />
-            <span className="chart-line chart-line-b" />
-            {frontierGoals.map((goal, index) => (
-              <div className={`chart-node node-${index + 1}`} key={goal}>
-                <i />
-                <span>{goal}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Interests() {
-  return (
-    <section id="interests" className="section interests-section">
-      <div className="section-shell interests-layout">
-        <SectionHeading
-          index="06"
-          label="Personal Universe"
-          title="BEYOND THE CODE."
-        />
-        <div className="interests-copy">
-          <p>
-            Anime, manga, manhwa, science fiction and creative digital
-            experiences keep the imagination active outside the editor.
-          </p>
-          <div className="interest-orbits" aria-hidden="true">
-            <span>ANIME</span>
-            <span>MANGA</span>
-            <span>MANHWA</span>
-            <span>SCI-FI</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Contact() {
-  return (
-    <section id="transmission" className="section contact-section">
-      <div className="section-shell">
-        <SectionHeading
-          index="07"
-          label="Transmission"
-          title="LET'S BUILD SOMETHING BEYOND."
-        />
-        <GlassPanel className="contact-terminal">
-          <p>
-            Have an idea, an opportunity or something interesting to build?
-            Let&apos;s connect.
-          </p>
-          <div className="contact-links">
-            <a
-              href="https://github.com/ud4yn"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>GITHUB</span>
-              github.com/ud4yn ↗
-            </a>
-            <span className="contact-placeholder">
-              <span>LINKEDIN</span>
-              NOT CONFIGURED
-            </span>
-            <span className="contact-placeholder">
-              <span>EMAIL</span>
-              NOT CONFIGURED
-            </span>
-            <span className="contact-placeholder">
-              <span>RESUME</span>
-              NO FILE AVAILABLE
-            </span>
-          </div>
-        </GlassPanel>
-        <p className="final-message">THE UNIVERSE IS STILL EXPANDING.</p>
-      </div>
-    </section>
-  )
-}
-
 export function PortfolioSections({ goTo }: PortfolioSectionsProps) {
   return (
     <main className="journey">
@@ -287,9 +166,9 @@ export function PortfolioSections({ goTo }: PortfolioSectionsProps) {
       <About />
       <Projects />
       <Skills />
-      <Frontier />
-      <Interests />
-      <Contact />
+      <FrontierSection />
+      <PersonalUniverseSection />
+      <ContactSection goTo={goTo} />
       <div className="sr-only">
         {destinations.map((destination) => destination.label).join(', ')}
       </div>

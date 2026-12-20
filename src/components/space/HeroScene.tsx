@@ -276,7 +276,7 @@ function CameraRig({
           new THREE.Vector3(4, 1, 14),
           new THREE.Vector3(2, 2, 12),
           new THREE.Vector3(-4, 3, 14),
-          new THREE.Vector3(0, 1.25, 16.5),
+          new THREE.Vector3(0, 1.1, 14.5),
         ],
         false,
         'catmullrom',
@@ -295,7 +295,7 @@ function CameraRig({
           new THREE.Vector3(9, 0, 10),
           new THREE.Vector3(11, 0, 5),
           new THREE.Vector3(5, 0, -12),
-          new THREE.Vector3(0, 0, -11),
+          new THREE.Vector3(0, 0, -18),
         ],
         false,
         'catmullrom',
@@ -355,6 +355,95 @@ function CameraRig({
   })
 
   return null
+}
+
+function TransmissionSignal({
+  journeyRef,
+  reducedMotion,
+}: {
+  journeyRef: RefObject<number>
+  reducedMotion: boolean
+}) {
+  const groupRef = useRef<THREE.Group>(null)
+  const ringRefs = useRef<Array<THREE.Mesh | null>>([])
+  const pointsRef = useRef<THREE.Points>(null)
+  const positions = useMemo(() => {
+    const values = new Float32Array(72)
+    for (let index = 0; index < 24; index += 1) {
+      const angle = (index / 24) * Math.PI * 2
+      const radius = 1.2 + (index % 4) * 0.45
+      values[index * 3] = Math.cos(angle) * radius
+      values[index * 3 + 1] = Math.sin(angle) * radius
+      values[index * 3 + 2] = (index % 3) * 0.08
+    }
+    return values
+  }, [])
+
+  useFrame(({ clock }) => {
+    const group = groupRef.current
+    if (!group) return
+
+    const progress = journeyRef.current
+    const active = progress > 0.84
+    group.visible = active
+    if (!active) return
+
+    const phase = reducedMotion ? 0 : clock.getElapsedTime() * 0.16
+    ringRefs.current.forEach((ring, index) => {
+      if (!ring) return
+      const cycle = (phase + index / 3) % 1
+      ring.scale.setScalar(0.5 + cycle * 3.4)
+      const material = ring.material as THREE.MeshBasicMaterial
+      material.opacity = 0.42 * (1 - cycle)
+    })
+
+    if (pointsRef.current) {
+      pointsRef.current.rotation.z = reducedMotion
+        ? 0
+        : clock.getElapsedTime() * 0.06
+    }
+  })
+
+  return (
+    <group ref={groupRef} position={[0, 0, -18]} visible={false}>
+      {[0, 1, 2].map((index) => (
+        <mesh
+          key={index}
+          ref={(node) => {
+            ringRefs.current[index] = node
+          }}
+          rotation={[0, 0, 0]}
+        >
+          <torusGeometry args={[1, 0.012, 8, 96]} />
+          <meshBasicMaterial
+            color="#ffffff"
+            transparent
+            opacity={0}
+            depthWrite={false}
+            blending={THREE.AdditiveBlending}
+            toneMapped={false}
+          />
+        </mesh>
+      ))}
+      <points ref={pointsRef}>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            args={[positions, 3]}
+          />
+        </bufferGeometry>
+        <pointsMaterial
+          color="#ffffff"
+          size={0.055}
+          transparent
+          opacity={0.48}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+          toneMapped={false}
+        />
+      </points>
+    </group>
+  )
 }
 
 function Nebula({ count }: { count: number }) {
@@ -474,6 +563,10 @@ function HeroContent({
         journeyRef={journeyRef}
         trajectory={battleshipTrajectory}
         orientAlongTravel
+        reducedMotion={reducedMotion}
+      />
+      <TransmissionSignal
+        journeyRef={journeyRef}
         reducedMotion={reducedMotion}
       />
       <CameraRig
