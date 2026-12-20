@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
+
+# Original high-resolution 3D models
+public/models/battleship.glb
+public/models/blackhole.glb
+
+# Original source 3D models
+/venator_class_star_destroyer.glb
+/theia_prime_f_-_the_black_hole.glb
