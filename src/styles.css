@@ -974,13 +974,66 @@ a:focus-visible {
     opacity 180ms ease;
 }
 
+.constellation-orbit,
+.constellation-web-path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.11);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.constellation-orbit {
+  stroke-dasharray: 5 9;
+  opacity: 0.62;
+}
+
+.constellation-orbit-two {
+  opacity: 0.42;
+}
+
+.constellation-orbit-three {
+  opacity: 0.32;
+}
+
+.constellation-web-path {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 0.9;
+  transition:
+    stroke 180ms ease,
+    stroke-width 180ms ease,
+    opacity 180ms ease;
+}
+
 .constellation-path.is-active {
   stroke: rgba(255, 255, 255, 0.74);
   stroke-width: 1.8;
 }
 
+.constellation-web-path.is-active {
+  stroke: rgba(255, 255, 255, 0.48);
+  stroke-width: 1.35;
+}
+
 .constellation-particle {
   filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
+}
+
+.constellation-particle-web {
+  opacity: 0.7;
+}
+
+.constellation-anchor {
+  fill: rgba(255, 255, 255, 0.82);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+}
+
+.constellation-anchor-core {
+  fill: rgba(255, 255, 255, 0.96);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.96));
+}
+
+.constellation-anchor-web {
+  fill: rgba(255, 255, 255, 0.62);
 }
 
 .constellation-core,
@@ -1053,7 +1106,7 @@ a:focus-visible {
   top: var(--node-y);
   left: var(--node-x);
   display: grid;
-  width: 150px;
+  width: 170px;
   min-height: 82px;
   padding: 0.85rem;
   grid-template-columns: auto 1fr;
@@ -2139,7 +2192,7 @@ a:focus-visible {
   }
 
   .constellation-stage {
-    min-height: 630px;
+    min-height: 660px;
   }
 
   .frontier-detail {
@@ -2335,7 +2388,7 @@ a:focus-visible {
   }
 
   .constellation-stage {
-    min-height: 820px;
+    min-height: 1060px;
   }
 
   .constellation-core {
@@ -2345,8 +2398,10 @@ a:focus-visible {
   }
 
   .constellation-node {
-    width: 132px;
-    min-height: 76px;
+    width: 118px;
+    min-height: 74px;
+    padding: 0.72rem;
+    left: var(--node-x-mobile);
   }
 
   .frontier-detail {

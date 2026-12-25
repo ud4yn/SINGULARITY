@@ -169,7 +169,7 @@ export const frontierBranches: FrontierBranch[] = [
       'Community-driven development programs',
       'Learning from experienced maintainers',
     ],
-    position: { x: 13, y: 17 },
+    position: { x: 18, y: 20 },
   },
   {
     id: 'communities',
@@ -184,7 +184,7 @@ export const frontierBranches: FrontierBranch[] = [
       'Security research communities',
       'Collaborative technical spaces',
     ],
-    position: { x: 75, y: 15 },
+    position: { x: 82, y: 20 },
   },
   {
     id: 'growth',
@@ -201,7 +201,7 @@ export const frontierBranches: FrontierBranch[] = [
       'Developer tooling',
       'Reading unfamiliar architectures',
     ],
-    position: { x: 82, y: 46 },
+    position: { x: 82, y: 50 },
   },
   {
     id: 'contribution',
@@ -218,7 +218,7 @@ export const frontierBranches: FrontierBranch[] = [
       'Code reviews',
       'Improving developer experience',
     ],
-    position: { x: 76, y: 79 },
+    position: { x: 82, y: 80 },
   },
   {
     id: 'collaboration',
@@ -235,7 +235,7 @@ export const frontierBranches: FrontierBranch[] = [
       'Communicating ideas clearly',
       'Building alongside other developers',
     ],
-    position: { x: 14, y: 82 },
+    position: { x: 18, y: 80 },
   },
   {
     id: 'build',
@@ -252,7 +252,7 @@ export const frontierBranches: FrontierBranch[] = [
       'Sharing knowledge and progress',
       'Turning ideas into working prototypes',
     ],
-    position: { x: 5, y: 47 },
+    position: { x: 18, y: 50 },
   },
 ]
 
